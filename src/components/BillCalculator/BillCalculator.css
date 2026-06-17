@@ -1,0 +1,137 @@
+/* ── BillCalculator Layout ────────────────────────────────── */
+.calculator {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Page heading block */
+.calculator__heading {
+  margin-bottom: var(--space-6);
+}
+.calculator__title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+.calculator__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Card container */
+.calculator__card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-slow);
+}
+.calculator__card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Fields stack */
+.calculator__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+/* Tip section: input + presets */
+.calculator__tip-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Action buttons */
+.calculator__actions {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* ── Button Base ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  padding: 0 var(--space-6);
+  height: 44px;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-fast),
+    box-shadow var(--transition-base);
+  white-space: nowrap;
+  user-select: none;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 3px;
+}
+
+/* Primary button */
+.btn--primary {
+  flex: 1;
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-button);
+}
+.btn--primary:hover {
+  background-color: var(--color-brand-primary-dark);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+.btn--primary:active {
+  background-color: var(--color-brand-primary-dark);
+  box-shadow: var(--shadow-button);
+  transform: translateY(0);
+}
+
+/* Ghost button */
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  padding: 0 var(--space-5);
+}
+.btn--ghost:hover {
+  background-color: var(--color-bg-hover);
+  color: var(--color-text-primary);
+  border-color: #cbd5e1;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .calculator__title {
+    font-size: var(--font-size-2xl);
+  }
+  .calculator__card {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+  .calculator__actions {
+    flex-direction: column;
+  }
+  .btn--primary,
+  .btn--ghost {
+    width: 100%;
+  }
+}

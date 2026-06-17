@@ -1,0 +1,109 @@
+/* ── Footer Styles ────────────────────────────────────────── */
+.footer {
+  background-color: var(--color-bg-card);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.footer__divider {
+  display: none; /* visual only; border-top on .footer handles it */
+}
+
+.footer__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+
+/* Author block */
+.footer__author {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.footer__name {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: -0.2px;
+}
+
+.footer__email {
+  font-size: var(--font-size-sm);
+  color: var(--color-brand-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.footer__email:hover {
+  color: var(--color-brand-primary-dark);
+  text-decoration: underline;
+}
+
+/* CTA Button */
+.footer__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  background-color: var(--color-text-primary);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  letter-spacing: 0.1px;
+  transition:
+    background-color var(--transition-base),
+    transform var(--transition-fast),
+    box-shadow var(--transition-base);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.footer__cta:hover {
+  background-color: #1e293b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.footer__cta:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.footer__cta:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 3px;
+}
+
+.footer__cta-icon {
+  transition: transform var(--transition-base);
+}
+.footer__cta:hover .footer__cta-icon {
+  transform: translateX(3px);
+}
+
+/* Copyright */
+.footer__copyright {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .footer__inner {
+    padding: var(--space-6) var(--space-4);
+  }
+  .footer__content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

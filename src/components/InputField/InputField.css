@@ -1,0 +1,119 @@
+/* ── InputField Component ─────────────────────────────────── */
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Label */
+.input-field__label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: 0.1px;
+}
+
+/* Wrapper for prefix/suffix positioning */
+.input-field__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Native input */
+.input-field__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-4);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-input);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  appearance: textfield;   /* remove number spinners in Firefox */
+  -moz-appearance: textfield;
+  outline: none;
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* Remove number input spinners in Chrome/Safari */
+.input-field__input::-webkit-inner-spin-button,
+.input-field__input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-field__input::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* Focus */
+.input-field__input:focus {
+  border-color: var(--color-border-focus);
+  background-color: var(--color-bg-card);
+  box-shadow: var(--shadow-input-focus);
+}
+
+/* Prefix padding adjustment */
+.input-field__input--has-prefix {
+  padding-left: var(--space-10);
+}
+
+/* Suffix padding adjustment */
+.input-field__input--has-suffix {
+  padding-right: var(--space-10);
+}
+
+/* Error state */
+.input-field--error .input-field__input {
+  border-color: var(--color-border-error);
+  background-color: #fff8f8;
+}
+.input-field--error .input-field__input:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+/* Prefix symbol */
+.input-field__prefix,
+.input-field__suffix {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  user-select: none;
+  width: var(--space-10);
+}
+.input-field__prefix {
+  left: 0;
+}
+.input-field__suffix {
+  right: 0;
+}
+
+/* Error message */
+.input-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--color-border-error);
+  line-height: 1.4;
+}
+
+/* Hint text */
+.input-field__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
